@@ -1,0 +1,23 @@
+{
+  "name": "ai-interview-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Interview Evaluation System - Monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "backend": "npm run dev --workspace=@ai-interview/backend",
+    "web": "npm run dev --workspace=@ai-interview/web",
+    "desktop": "npm run desktop --workspace=@ai-interview/desktop",
+    "dev": "concurrently \"npm run backend\" \"npm run web\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
